@@ -1,0 +1,22 @@
+<article class="portfolio-entry">
+  <a class="portfolio-cover" href="{{ include.project.url | relative_url }}" aria-label="{{ include.project.title | escape }}">
+    <img src="{{ include.project.img | relative_url }}" alt="{{ include.project.image_alt | escape }}" width="1200" height="900" loading="lazy">
+  </a>
+  <div class="portfolio-entry-content">
+    <p class="portfolio-meta">{{ include.project.institution | escape }} · {{ include.project.period | escape }}</p>
+    <h3><a href="{{ include.project.url | relative_url }}">{{ include.project.title | escape }}</a></h3>
+    <p>{{ include.project.description | escape }}</p>
+    {% if include.project.contribution %}
+      <p><strong>My contribution.</strong> {{ include.project.contribution | escape }}</p>
+    {% endif %}
+    <div class="portfolio-links">
+      <a href="{{ include.project.url | relative_url }}">Project details</a>
+      {% if include.project.paper_url %}<a href="{{ include.project.paper_url | escape }}">Paper</a>{% endif %}
+      {% if include.project.demo_url %}<a href="{{ include.project.demo_url | escape }}">Watch demo</a>{% endif %}
+      {% if include.project.repo_url %}<a href="{{ include.project.repo_url | escape }}">GitHub</a>{% endif %}
+      {% if include.project.report %}<a href="{{ include.project.report | relative_url }}">Report</a>{% endif %}
+      {% if include.project.slides %}<a href="{{ include.project.slides | relative_url }}">Slides</a>{% endif %}
+      {% if include.project.poster %}<a href="{{ include.project.poster | relative_url }}">Poster</a>{% endif %}
+    </div>
+  </div>
+</article>

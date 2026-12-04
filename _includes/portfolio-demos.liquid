@@ -1,0 +1,17 @@
+<section class="portfolio-demo-shelf" aria-labelledby="portfolio-demo-title">
+  <h2 id="portfolio-demo-title">Try a demo</h2>
+  <div class="portfolio-demo-grid">
+    {% for demo in site.data.portfolio_demos %}
+      {% assign project = site.projects | where: 'demo_id', demo.id | first %}
+      {% if project %}
+        <a class="portfolio-demo-card portfolio-demo-{{ demo.id }}" href="{{ project.url | relative_url }}#{{ demo.anchor }}">
+          <img src="{{ demo.image | relative_url }}" alt="" width="1200" height="900" loading="lazy">
+          <span class="portfolio-demo-description">
+            <span class="portfolio-demo-project">{{ demo.project | escape }}</span>
+            <strong>{{ demo.label | escape }}</strong>
+          </span>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>

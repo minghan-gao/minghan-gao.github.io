@@ -1,0 +1,25 @@
+- id: cvc
+  anchor: cvc-evidence-lab
+  project: Egocentric video
+  label: Inspect the model’s evidence
+  image: /assets/portfolio/covers/cvc.webp
+- id: echo
+  anchor: whisper-collection
+  project: Wrist-worn whisper recognition
+  label: See how we recorded a whisper
+  image: /assets/portfolio/echo-open-1.webp
+- id: aac
+  anchor: aac-tone-demo
+  project: Feeling Heard · AAC
+  label: Hear the same words in different tones
+  image: /assets/portfolio/aac-paired-study.webp
+- id: chat
+  anchor: chatbot-demo
+  project: Group chatbot
+  label: Try a conversation
+  image: /assets/portfolio/covers/chatbot.webp
+- id: robot
+  anchor: dance-robot-console
+  project: Dance Robot
+  label: Play with the gesture controls
+  image: /assets/portfolio/covers/dance-robot.webp

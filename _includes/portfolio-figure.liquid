@@ -1,0 +1,6 @@
+<figure{% if include.class %} class="{{ include.class }}"{% endif %}>
+  {% if include.link %}<a href="{{ include.link | relative_url }}">{% endif %}
+    <img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+  {% if include.link %}</a>{% endif %}
+  {% if include.caption %}<figcaption>{{ include.caption | escape }}</figcaption>{% endif %}
+</figure>

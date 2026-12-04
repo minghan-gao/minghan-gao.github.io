@@ -4,7 +4,8 @@ title: arXiv reading behavior
 description: Large-scale analysis of how referral pathways shape scholarly discovery and reading.
 importance: 5
 category: research
-# img: assets/img/research-arxiv-behavior.jpg
+img: /assets/portfolio/covers/arxiv.webp
+image_alt: Charts comparing paper visits referred by Twitter and Google Scholar.
 
 period: "June–August 2024"
 institution: "Cornell University"
@@ -20,7 +21,7 @@ contribution: "Filtered automated traffic and constructed user-level reading tim
 
 ## Overview
 
-I analyzed activity from 4.8 million arXiv users to investigate how researchers discover and engage with scholarly work.
+I examined activity logs covering 4.8 million arXiv users to understand how referral sources shape what readers encounter. I built a timeline for each user that connected paper IDs, access dates, referrers, and whether the logged visit reached an abstract or a full article. I used monthly activity distributions to identify and filter potentially automated traffic before comparing sources.
 
 ## My contribution
 
@@ -28,8 +29,12 @@ I analyzed activity from 4.8 million arXiv users to investigate how researchers 
 - Built structured user timelines combining paper access dates, referral sources, and engagement depth.
 - Analyzed referral-driven patterns in reading recency, team composition, and paper visibility.
 
-The project strengthened my interest in computational social science methods for understanding real-world information behavior.
+## What the referral patterns showed
+
+Readers arriving through sources such as Google and Bing more often reached older papers in this analysis. Other sources skewed toward more recent papers. I also compared visits referred by Twitter and Google Scholar and examined how team size differed by referral channel. The logs describe access behavior, so the results are about patterns of discovery and engagement as captured by arXiv.
 
 ## Research poster
 
-[View the research poster](https://drive.google.com/file/d/1y1ybFow-UJSpJ9Z7zWu1Ipb0Bnxnw1-J/view?usp=drive_link)
+[Open the research poster]({{ '/assets/portfolio/arxiv-poster.pdf' | relative_url }})
+
+{% include portfolio-figure.liquid src="/assets/portfolio/arxiv-poster.webp" link="/assets/portfolio/arxiv-poster.pdf" alt="Poster presenting user filtering, timeline construction, and arXiv referral patterns." caption="Research poster with the data filtering steps, timeline structure, and referral comparisons." %}

@@ -1,59 +1,72 @@
 ---
 layout: research-project
-title: Emotional voice in ASL translation
-description: Studying expressive synthesized speech in Deaf-to-hearing communication.
-importance: 4
+permalink: /projects/emotional-voice-asl/
+title: Emotional Voice in ASL Translation
+description: Testing how expressive synthesized speech helps hearing non-signers recognize emotion in signed communication.
+importance: 1
+featured: true
 category: research
-# img: assets/img/research-asl-voice.png
-
+img: /assets/portfolio/covers/asl.webp
+image_alt: Illustrated comparison of neutral and emotional translations of a signed conversation.
 period: "February–September 2024"
-institution: "Cornell University · SciFi Lab"
+institution: Cornell University · SciFi Lab
 people: "Advisor: Cheng Zhang"
-contribution: "Developed the emotional text-to-speech pipeline, implemented user studies, and analyzed how synthesized voice conveys signers’ emotions."
-paper_url: "https://dl.acm.org/doi/10.1145/3757597"
+contribution: "Developed the emotional text-to-speech pipeline, helped write the stimulus scripts, and prepared the signed video and audio for controlled studies."
+paper_url: https://dl.acm.org/doi/10.1145/3757597
 ---
 
-<div class="project-context">
-  February–September 2024 · Research Assistant<br>
-  Cornell University · SciFi Lab<br>
-  With Professor Cheng Zhang and PhD student Hyunchul Lim
+<div class="project-context">Cornell University · SciFi Lab · With Cheng Zhang and Hyunchul Lim<br>Published at CSCW 2025</div>
+
+A signer can furrow their brows to intensify what they are saying, and a hearing listener unfamiliar with ASL may read that expression as anger. We investigated whether a sign-to-speech system can use vocal tone to help listeners recognize the signer's emotional intent when the face also carries linguistic information.
+
+[Published paper](https://dl.acm.org/doi/10.1145/3757597) · [Open preprint](https://arxiv.org/abs/2412.05738)
+
+## Hear the difference
+
+Play the clips one at a time to compare the neutral and emotional voice versions. The signer is shown in both versions. The emotional version uses a synthesized tone chosen to match the signer's expression. The study also included a subtitles-only condition.
+
+<div class="portfolio-media-grid">
+  <figure>
+    <h3>Neutral voice</h3>
+    <video controls playsinline preload="none" poster="{{ '/assets/portfolio/asl-neutral-still.webp' | relative_url }}" aria-label="ASL example with neutral synthesized speech">
+      <source src="{{ '/assets/portfolio/asl-neutral.mp4' | relative_url }}" type="video/mp4">
+      <a href="{{ '/assets/portfolio/asl-neutral.mp4' | relative_url }}">Download the neutral-voice clip</a>
+    </video>
+  </figure>
+  <figure>
+    <h3>Emotional voice</h3>
+    <video controls playsinline preload="none" poster="{{ '/assets/portfolio/asl-emo-still.webp' | relative_url }}" aria-label="ASL example with emotional synthesized speech">
+      <source src="{{ '/assets/portfolio/asl-emo.mp4' | relative_url }}" type="video/mp4">
+      <a href="{{ '/assets/portfolio/asl-emo.mp4' | relative_url }}">Download the emotional-voice clip</a>
+    </video>
+  </figure>
 </div>
 
-## Overview
+## One face, two kinds of information
 
-Sign-to-speech translation should communicate how someone expresses themselves, alongside what they say. This project investigated whether synthesized emotional speech can help hearing non-signers understand an ASL signer’s emotional intent.
+{% include portfolio-figure.liquid src="/assets/portfolio/asl-translation.webp" alt="An illustration compares a signed conversation translated with neutral and emotional speech." caption="From the paper. The same signed exchange can be interpreted differently depending on the tone of the translation." %}
 
-## Research question
+Facial expressions in ASL can convey emotion and modify the meaning of a sign. For example, the **MM** marker can indicate how an action was performed, while **INTENSE** can signal that something was much greater than expected. In a single sentence, these markers can appear alongside an emotional expression. We wanted to see whether hearing non-signers recognized the emotion in that setting and whether a voice cue helped.
 
-ASL facial expressions convey both emotion and linguistic information. A facial expression marking intensity, for example, can be mistaken for anger. Can emotional voice help listeners distinguish these signals?
+{% include portfolio-figure.liquid src="/assets/portfolio/asl-facial-expressions.webp" alt="A signer demonstrates emotional expressions in the upper row and linguistic facial markers in the lower row." caption="From the paper. Examples of emotional expressions and linguistic facial markers in ASL." %}
 
-## Study approach
+## How we designed the study
 
-We compared ASL videos accompanied by subtitles, neutral synthesized speech, or emotionally expressive synthesized speech. The stimuli varied emotional expressions, linguistic markers, and their order.
+We scripted 98 signed sentences by varying the emotional expression, the linguistic marker, and which came first. We used Azure Neural Text to Speech for the supported voice styles and a separate synthesis model for disgust and surprise. Before the main study, 19 hearing non-signers rated the generated voices to help us choose the stimuli. The main experiment randomly assigned 45 hearing non-signers to subtitles only, neutral synthesized speech, or synthesized speech with a tone aligned to the intended emotion. We analyzed 43 responses after excluding two. The survey measured emotion recognition, comprehension of signed meaning, and perceived effort.
 
-Hearing participants identified emotions and sign meanings and rated perceived effort. Feedback from Deaf and hard-of-hearing participants informed the design of emotional voice features.
+{% include portfolio-figure.liquid src="/assets/portfolio/asl-stimuli.webp" alt="Example clips covering facial expressions on their own and combinations of expressions during signing." caption="From the paper. Example stimuli used to vary the kinds of facial information available to viewers." %}
+
+## What we found
+
+<div class="portfolio-key-result"><strong>48.6% emotion recognition with emotional speech, 36.7% with neutral speech, and 33.1% with subtitles</strong> when the clips combined emotional and linguistic facial expressions during signing.</div>
+
+
+Emotional speech performed significantly better than both comparison conditions in these clips. Benefits depended on the emotion and on how clearly the voice communicated it. For example, recognition of surprise rose from 24% with subtitles to 63% with emotional speech in this comparison. Happiness remained hard to identify, even with the expressive voice. The paper also reports that clearer emotional cues did not yield a significant improvement in understanding the signs' meaning in this comparison.
+
+{% include portfolio-figure.liquid src="/assets/portfolio/asl-study-results.webp" alt="Four study panels comparing emotion recognition, comprehension, and perceived effort under subtitles, neutral voice, and emotional voice." caption="From the paper. Results for clips that combined emotional and linguistic facial expressions during signing." %}
+
+In the follow-up survey, 48 Deaf and hard-of-hearing respondents and 43 hearing non-signers weighed in on expressive voice design. Deaf and hard-of-hearing respondents described situations where a small set of basic emotions felt too limited. Happiness ranked highly for them even though it was difficult to convey with the study voices. This points to two separate design tasks: making a tone recognizable and giving signers enough range to express what they mean.
 
 ## My contribution
 
-- Developed the emotional neural text-to-speech pipeline and prepared speech stimuli.
-- Implemented randomized Qualtrics studies and aligned synthesized speech with ASL videos.
-- Processed approximately 100 ASL videos for controlled experimental presentation.
-- Conducted statistical analysis and visualization, including condition comparisons and emotion-confusion matrices.
-
-## Key findings
-
-- Emotional speech improved emotion recognition compared with subtitles and neutral speech, including when emotional and linguistic expressions appeared together.
-- Benefits varied by emotion; happiness remained difficult to recognize.
-- Clearer emotional cues did not produce a statistically significant improvement in understanding sign meanings in the reported comparison.
-
-## Design implications
-
-Accessible translation should preserve expressive intent while distinguishing emotional cues from linguistic markers. Emotional voice can support interpretation, but its clarity and alignment with signed expression matter.
-
-## Publication
-
-**Exploring the Impact of Emotional Voice Integration in Sign-to-Speech Translators for Deaf-to-Hearing Communication**
-
-Hyunchul Lim, Minghan Gao, Franklin Mingzhe Li, Nam Anh Dang, Ianip Sit, Michelle M. Olson, and Cheng Zhang.
-
-[Published paper](https://dl.acm.org/doi/10.1145/3757597) · [Public preprint](https://arxiv.org/abs/2412.05738)
+I developed the emotional TTS pipeline, helped write the scripts, and aligned the synthesized speech with the signed videos. I helped implement the randomized Qualtrics studies and prepared the stimuli for consistent presentation. I also contributed to condition comparisons and visualizations of which emotions participants confused.

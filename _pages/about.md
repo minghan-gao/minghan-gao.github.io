@@ -33,3 +33,7 @@ I am currently conducting research with Professor **[Justin Chan](https://semant
 During my undergrad, I worked with Professor **[Cheng Zhang](https://www.scifilab.org/)** in Cornell's SciFi Lab on emotionally expressive voice for American Sign Language communication, and with Professor **[Pattie Maes](https://www.media.mit.edu/groups/fluid-interfaces/overview/)** in the MIT Media Lab's Fluid Interfaces group on real-time voice transformation.
 
 I am interested in PhD opportunities at the intersection of HCI, wearable and health sensing, accessibility, and interactive systems.
+
+<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+
+{% include portfolio-demos.liquid %}

@@ -1,60 +1,52 @@
 ---
 layout: research-project
+permalink: /projects/voicemorph/
 title: VoiceMorph
-description: A real-time voice transformation system for studying auditory self-recognition.
-importance: 3
+description: Blending cloned voices in small steps to study when a voice stops sounding like your own.
+importance: 2
+featured: true
 category: research
-# img: assets/img/research-voicemorph.png
-
+img: /assets/portfolio/covers/voicemorph.webp
+image_alt: A continuum from an original voice to a target voice at five morph levels.
 period: "May–September 2025"
-institution: "MIT Media Lab · Fluid Interfaces"
+institution: MIT Media Lab · Fluid Interfaces
 people: "Advisor: Pattie Maes"
-contribution: "Built the real-time experimental interface in TouchDesigner and analyzed participants’ perceptions of transformed voice identity."
-paper_url: "https://arxiv.org/abs/2510.16192"
+contribution: "Implemented the voice-morphing pipeline and TouchDesigner experimental interface and analyzed recognition ratings and response times."
+paper_url: https://arxiv.org/abs/2510.16192
 ---
 
-<div class="project-context">
-  May–September 2025 · Research Intern<br>
-  MIT Media Lab · Fluid Interfaces<br>
-  With Professor Pattie Maes and master student Kye Shimizu
-</div>
+<div class="project-context">MIT Media Lab · Fluid Interfaces · With Kye Shimizu, Ananya Ganesh, and Pattie Maes<br>arXiv preprint</div>
 
-## Overview
-
-How much can a voice change before it stops feeling like your own? VoiceMorph investigated auditory self-recognition by gradually blending participants’ cloned voices with another speaker’s voice.
-
-## Research question
-
-We examined where self-recognition breaks down, how acoustic differences relate to recognition judgments and response times, and which cues people use to identify their own voice.
-
-## System and study
-
-Using Cartesia, we interpolated voice embeddings at 1% increments between each participant and a demographically matched target speaker.
-
-In an in-person study with 21 participants, listeners rated how much each voice sounded like themselves. We recorded response times and conducted follow-up interviews about recognition strategies and reactions to voice manipulation.
-
-## My contribution
-
-- Built the real-time experimental interface in TouchDesigner around the voice-morphing model.
-- Automated stimulus presentation and response capture across more than 2,000 trials.
-- Analyzed recognition ratings, response times, and individual differences.
-- Led acoustic quality control using UTMOSv2 and supported demographic matching of target voices.
-- Synthesized quantitative results and qualitative findings.
-
-## Key findings
-
-- The estimated group-level recognition boundary was 35.2% morphing, with substantial individual variation.
-- Larger embedding distances were associated with slower judgments, but did not reliably predict recognition thresholds.
-- Participants described intonation, rhythm, and word emphasis as important identity cues.
-
-## Design implications
-
-Personalized synthetic voices need to preserve recognizable speaking patterns as well as vocal similarity. These preliminary findings inform voice customization and assistive communication; broader validation requires larger, more diverse studies.
-
-## Publication
-
-**VoiceMorph: How AI Voice Morphing Reveals the Boundaries of Auditory Self-Recognition**
-
-Kye Shimizu, Minghan Gao, Ananya Ganesh, and Pattie Maes.
+How much can a synthetic voice change before its speaker stops hearing it as their own? We made that question measurable by creating a continuum between a clone of each participant's voice and a demographically matched target voice, then asking the participant to judge samples from across the continuum.
 
 [Read the preprint](https://arxiv.org/abs/2510.16192)
+
+{% include portfolio-figure.liquid src="/assets/portfolio/voicemorph-continuum.webp" alt="An illustrated progression from the original voice at zero percent to the target voice at one hundred percent." caption="From the paper. The morphing level controls how far the synthesized voice moves toward the target speaker." %}
+
+## Building the voice continuum
+
+We recorded participants in a studio using a Shure SM7B microphone and a Focusrite Scarlett 18i20 interface. We generated voice clones and matched them with target speakers selected from Mozilla Common Voice. Using Cartesia's voice-mixing interface, we interpolated between the two 192-dimensional voice embeddings in one-percentage-point steps. The endpoints were the participant's cloned voice and the target voice. We normalized playback loudness to reduce differences unrelated to the morph.
+
+## What participants did
+
+Twenty-one participants completed the in-person study. After recording their voice and watching a short intervening video, they listened through closed-back headphones. Each participant completed 131 trials in random order, with unmodified recordings and other-speaker clips serving as anchors alongside the synthesized morphs. After each clip, they rated how much it sounded like them from 1 to 7. We recorded response time from the appearance of the rating screen, then interviewed participants about how they made those judgments.
+
+{% include portfolio-figure.liquid src="/assets/portfolio/voicemorph-study.webp" alt="The study progressed from consent and voice recording through an intervening video, a listening task, and an exit interview." caption="From the paper. The study procedure combined a controlled listening task with an exit interview." %}
+{% include portfolio-figure.liquid src="/assets/portfolio/voicemorph-trial.webp" alt="A trial shows a fixation cross, plays an audio clip, prompts a one-to-seven similarity rating, and confirms the response." caption="From the paper. The participant-facing sequence for a single listening trial." %}
+
+## What I built
+
+I implemented the voice cloning and morphing pipeline and built the experiment interface in TouchDesigner. The network linked audio recording and playback, trial generation, the participant display, and response timing. I helped run sessions, process the ratings and response-time data, check synthesis quality with UTMOSv2, and draft the manuscript.
+
+{% include portfolio-figure.liquid src="/assets/portfolio/voicemorph-touchdesigner.webp" alt="The TouchDesigner network used in the study. The visible node groups include audio recording, trial generation, interface display, and response timing." caption="My TouchDesigner experiment network. The callouts mark audio recording (1), trial generation (2), and response timing (3). Identifying values are masked." %}
+
+## What we found
+
+<div class="portfolio-key-result"><strong>35.2% morphing</strong> was where the fitted group curve crossed 4, the midpoint of the seven-point self-similarity scale. The 95% confidence interval was 31.4% to 38.1%.</div>
+
+
+Recognition declined gradually and varied across individuals. Larger distances between voice embeddings were associated with slower judgments in the analysis, but did not reliably predict where individuals stopped identifying with a voice. In interviews, participants pointed to intonation, pacing, and how they emphasized particular words. Some described a clip as close in sound while still feeling unlike how they would say the sentence.
+
+{% include portfolio-figure.liquid src="/assets/portfolio/voicemorph-results.webp" alt="Voice ratings decrease as morphing increases. The upper-left panel shows the group curve crossing the midpoint near 35 percent. Other panels compare ratings and response times." caption="From the paper. Self-similarity ratings and response times across morph levels and comparison voices." %}
+
+For personalized synthetic speech, these findings suggest evaluating whether a voice preserves recognizable ways of speaking alongside acoustic similarity. The estimate comes from an exploratory study with 21 participants and a read-aloud task. Other speakers, synthesis systems, and conversational settings may yield different boundaries.
