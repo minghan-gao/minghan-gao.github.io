@@ -1,0 +1,48 @@
+activity:
+  title: Activity recognition on a held-out recording
+  unit: Macro F1
+  ticks:
+  - '0'
+  - '0.25'
+  - '0.50'
+  - '0.75'
+  - '1.00'
+  note: '176 annotated targets from one held-out recording. Source: CVC notebook slide
+    81.'
+  rows:
+  - label: Base Qwen
+    width: 46.3
+    value: '0.463'
+    variant: baseline
+  - label: LoRA · first setting
+    width: 52.9
+    value: '0.529'
+    variant: alternate
+  - label: LoRA · lower learning rate
+    width: 54.8
+    value: '0.548'
+    variant: primary
+context:
+  title: Protocol context compared with the prior-label baseline
+  unit: Accuracy
+  ticks:
+  - 0%
+  - 25%
+  - 50%
+  - 75%
+  - 100%
+  note: 'All three conditions use the same 162 targets with a supplied prior label.
+    Source: CVC notebook slide 88.'
+  rows:
+  - label: Without context
+    width: 69.1
+    value: 69.1% · 112/162
+    variant: baseline
+  - label: With protocol context
+    width: 73.5
+    value: 73.5% · 119/162
+    variant: primary
+  - label: Repeat the supplied prior label
+    width: 92.0
+    value: 92.0% · 149/162
+    variant: comparison

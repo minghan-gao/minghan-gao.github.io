@@ -5,7 +5,7 @@ description: Large-scale analysis of how referral pathways shape scholarly disco
 importance: 5
 category: research
 img: /assets/portfolio/covers/arxiv.webp
-image_alt: Charts comparing paper visits referred by Twitter and Google Scholar.
+image_alt: A stack of scholarly papers beside the words “How readers find papers.”
 
 period: "June–August 2024"
 institution: "Cornell University"

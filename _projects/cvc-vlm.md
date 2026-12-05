@@ -60,13 +60,13 @@ I created a timestamped reference timeline and compared it with Qwen’s predict
 
 I first tried smoothing the predicted timeline. It reduced label switches from **51 to 28**, while agreement with my annotations moved from **14.6% to 15.2%**. Persistent errors led me to group activities into broader classes and fine-tune on one operator’s recording before evaluating on another. On **176 annotated targets from that held-out recording**, macro F1 rose from **0.463** for base Qwen to **0.529** with the first LoRA setting and **0.548** with the lower learning rate.
 
-{% include portfolio-figure.liquid src="/assets/portfolio/cvc-lora-slide81.webp" alt="Macro F1 bars for base Qwen at 0.463, first LoRA at 0.529, and lower-learning-rate LoRA at 0.548." caption="Macro F1 on 176 annotated targets from a single held-out recording." class="portfolio-cvc-chart" %}
+{% include portfolio-chart.liquid chart=site.data.portfolio_cvc_charts.activity %}
 
 ## A simple baseline changed the context result
 
 On the same **162 targets** with a supplied prior label, I measured **69.1% accuracy** without context and **73.5%** with protocol context. Simply repeating the supplied prior label reached **92.0%**. That label came from my manual annotations, and nearby timestamps often shared an activity. The baseline showed how much information the prior already supplied, so I interpreted the context gain as a human-assisted result.
 
-{% include portfolio-figure.liquid src="/assets/portfolio/cvc-context-slide88.webp" alt="Accuracy is 69.1 percent without context, 73.5 percent with context, and 92.0 percent by copying the supplied prior label." caption="All three bars use the same 162 targets for which a prior label from the manual timeline was supplied." %}
+{% include portfolio-chart.liquid chart=site.data.portfolio_cvc_charts.context %}
 
 ## Visible objects led me to ask which tool was in use
 

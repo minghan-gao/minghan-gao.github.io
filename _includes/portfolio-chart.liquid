@@ -1,0 +1,24 @@
+{% assign chart = include.chart %}
+<figure class="portfolio-stat-chart">
+  <h3>{{ chart.title | escape }}</h3>
+  <div class="portfolio-chart-unit">{{ chart.unit | escape }}</div>
+  <dl class="portfolio-chart-data">
+    {% for row in chart.rows %}
+      <div class="portfolio-chart-row">
+        <div class="portfolio-chart-label">
+          <dt>{{ row.label | escape }}</dt>
+          <dd>{{ row.value | escape }}</dd>
+        </div>
+        <div class="portfolio-chart-track" aria-hidden="true">
+          <div class="portfolio-chart-fill portfolio-chart-{{ row.variant }}" style="width: {{ row.width }}%"></div>
+        </div>
+      </div>
+    {% endfor %}
+  </dl>
+  <div class="portfolio-chart-ticks" aria-hidden="true">
+    {% for tick in chart.ticks %}
+      <span>{{ tick | escape }}</span>
+    {% endfor %}
+  </div>
+  <figcaption>{{ chart.note | escape }}</figcaption>
+</figure>
