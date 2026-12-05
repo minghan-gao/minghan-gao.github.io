@@ -88,34 +88,36 @@
   }
   for (const demo of document.querySelectorAll('[data-aac-demo]')) {
     const controls = demo.querySelector('[data-aac-controls]');
-    const phrase = demo.querySelector('[data-aac-phrase]').textContent.trim();
     const current = demo.querySelector('[data-aac-current]');
     const response = demo.querySelector('[data-aac-response]');
     const buttons = [...controls.querySelectorAll('[data-aac-tone]')];
     const tones = {
-      neutral: { name: 'Neutral', pitch: 1, rate: 1, reply: 'Great. I’ll send you a few options.' },
-      excited: { name: 'Excited', pitch: 1.3, rate: 1.14, reply: 'I love that you’re excited too. Let’s pick something!' },
-      thoughtful: { name: 'Thoughtful', pitch: 0.86, rate: 0.83, reply: 'We can take a minute to think about what we’d like to try.' }
+      neutral: { name: 'Neutral', reply: 'Great. I’ll send you a few options.' },
+      excited: { name: 'Excited', reply: 'I love that you’re excited too. Let’s pick something!' },
+      thoughtful: { name: 'Thoughtful', reply: 'We can take a minute to think about what we’d like to try.' }
     };
-    let selected = 'neutral';
+    let selected = buttons[0];
+    let playback;
     let turn = 0;
 
     controls.addEventListener('click', event => {
       const choice = event.target.closest('[data-aac-tone]');
       if (choice) {
-        selected = choice.dataset.aacTone;
-        current.textContent = tones[selected].name;
+        selected = choice;
+        current.textContent = tones[selected.dataset.aacTone].name;
         for (const button of buttons) button.setAttribute('aria-pressed', String(button === choice));
         ++turn;
         response.replaceChildren();
-        window.speechSynthesis?.cancel();
+        playback?.pause();
         return;
       }
       if (!event.target.closest('[data-aac-speak]')) return;
 
-      const tone = tones[selected];
+      const tone = tones[selected.dataset.aacTone];
       const active = ++turn;
-      function showReply() {
+      playback?.pause();
+      playback = new Audio(selected.dataset.aacClip);
+      function showReply(error) {
         if (active !== turn) return;
         const reply = document.createElement('div');
         reply.className = 'portfolio-message';
@@ -126,25 +128,17 @@
         text.textContent = tone.reply;
         reply.append(speaker, text);
         response.replaceChildren(reply);
+        if (error) {
+          const notice = document.createElement('p');
+          notice.textContent = 'The audio clip could not play. Try Speak again.';
+          response.prepend(notice);
+        }
       }
 
-      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-        showReply();
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utterance = new window.SpeechSynthesisUtterance(phrase);
-      utterance.lang = 'en-US';
-      utterance.pitch = tone.pitch;
-      utterance.rate = tone.rate;
-      utterance.onend = showReply;
-      utterance.onerror = showReply;
+      playback.addEventListener('ended', () => showReply(false), { once: true });
+      playback.addEventListener('error', () => showReply(true), { once: true });
       response.textContent = 'Speaking…';
-      try {
-        window.speechSynthesis.speak(utterance);
-      } catch {
-        showReply();
-      }
+      playback.play().catch(() => showReply(true));
     });
     controls.hidden = false;
   }

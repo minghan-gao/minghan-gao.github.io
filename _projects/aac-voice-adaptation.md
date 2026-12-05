@@ -27,7 +27,7 @@ I treated the AI as an optional control alongside manual selection. A suggestion
 
 ## Try a tone in conversation
 
-The words stay the same. Choose a delivery and press **Speak** to see how the partner might respond. This is an illustrative exchange, using your browser’s voice when available.
+The words stay the same. Choose a delivery and press **Speak** to see how the partner might respond. This illustrative exchange uses clips generated with ElevenLabs Eleven v4, with the same voice for all three tones.
 
 <div class="portfolio-explorer portfolio-aac-demo" id="aac-tone-demo" data-aac-demo>
   <div class="portfolio-aac-dialogue">
@@ -37,14 +37,14 @@ The words stay the same. Choose a delivery and press **Speak** to see how the pa
     </div>
     <div class="portfolio-message portfolio-message-participant">
       <span class="portfolio-message-speaker">Your message</span>
-      <p data-aac-phrase>That sounds good to me.</p>
+      <p>That sounds good to me.</p>
     </div>
   </div>
   <div data-aac-controls hidden>
     <div class="portfolio-explorer-controls" role="group" aria-label="Choose a delivery tone">
-      <button type="button" data-aac-tone="neutral" aria-pressed="true">Neutral</button>
-      <button type="button" data-aac-tone="excited" aria-pressed="false">Excited <small>Example suggestion</small></button>
-      <button type="button" data-aac-tone="thoughtful" aria-pressed="false">Thoughtful</button>
+      <button type="button" data-aac-tone="neutral" data-aac-clip="{{ '/assets/portfolio/aac-audio/neutral.mp3' | relative_url }}" aria-pressed="true">Neutral</button>
+      <button type="button" data-aac-tone="excited" data-aac-clip="{{ '/assets/portfolio/aac-audio/excited.mp3' | relative_url }}" aria-pressed="false">Excited <small>Example suggestion</small></button>
+      <button type="button" data-aac-tone="thoughtful" data-aac-clip="{{ '/assets/portfolio/aac-audio/thoughtful.mp3' | relative_url }}" aria-pressed="false">Thoughtful</button>
     </div>
     <div class="portfolio-aac-action">
       <p>Selected tone <strong data-aac-current>Neutral</strong></p>
