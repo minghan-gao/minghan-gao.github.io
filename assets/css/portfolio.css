@@ -132,7 +132,6 @@
 }
 
 .research-project-body .portfolio-cvc-opening { max-width: 760px; margin-inline: auto; }
-.research-project-body .portfolio-cvc-chart { max-width: 570px; margin-inline: auto; }
 
 .portfolio-cvc-sequence,
 .portfolio-cvc-pair {
@@ -495,3 +494,50 @@
 }
 .portfolio-aac-speak:focus-visible { outline: 2px solid var(--global-theme-color, #526344); outline-offset: 2px; }
 .portfolio-aac-response:empty { display: none; }
+
+.research-project-body .portfolio-stat-chart {
+  max-width: 680px;
+  margin-inline: auto;
+  padding: clamp(0.85rem, 3vw, 1.25rem);
+  border: 1px solid var(--global-divider-color, #dce2d6);
+  border-radius: 12px;
+  background: var(--global-card-bg-color, #fff);
+}
+
+.portfolio-stat-chart h3 { margin: 0 0 0.25rem; }
+.portfolio-chart-unit, .portfolio-chart-ticks { color: var(--global-text-color-light, #596454); }
+.portfolio-chart-unit { font-size: 0.82rem; }
+.portfolio-chart-data { margin: 0.85rem 0 0.25rem; }
+.portfolio-chart-row { margin-bottom: 0.7rem; }
+
+.portfolio-chart-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1rem 0.75rem;
+  font-size: 0.88rem;
+}
+
+.portfolio-chart-label dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.portfolio-chart-track {
+  height: 0.62rem;
+  margin-top: 0.3rem;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--global-code-bg-color, #eef1e9);
+}
+.portfolio-chart-fill { height: 100%; border-radius: inherit; }
+.portfolio-chart-baseline { background: #a2ac9c; }
+.portfolio-chart-alternate { background: #7e9a86; }
+.portfolio-chart-primary { background: #466753; }
+.portfolio-chart-comparison { background: #986651; }
+.portfolio-chart-ticks { display: flex; justify-content: space-between; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+
+.portfolio-stat-chart figcaption {
+  margin-top: 0.8rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--global-divider-color, #dce2d6);
+}
+
+html[data-theme="dark"] .portfolio-chart-primary { background: #8faa89; }
+html[data-theme="dark"] .portfolio-chart-comparison { background: #c99075; }
