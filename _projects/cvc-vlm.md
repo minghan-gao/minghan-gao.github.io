@@ -10,7 +10,7 @@ image_alt: First-person view of gloved hands holding a blue instrument next to a
 period: "September 2026–present"
 institution: Carnegie Mellon University
 people: "Advisor: Justin Chan"
-contribution: "I annotated activity timelines, built comparisons across recordings, and investigated failure cases to decide what to test next."
+contribution: "I annotated activity timelines, built comparisons across recordings, fine-tuned the base model and investigated failure cases to decide what to test next."
 ---
 
 <div class="project-context">Carnegie Mellon University · Ongoing independent research with Justin Chan<br>Mannequin simulations of central venous catheterization (CVC)</div>

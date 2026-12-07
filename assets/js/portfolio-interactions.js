@@ -143,3 +143,93 @@
     controls.hidden = false;
   }
 })();
+
+(() => {
+  const demo = document.getElementById('voice-morph-demo');
+  if (!demo) return;
+
+  const el = id => document.getElementById(id);
+  const map = el('voice-morph-map');
+  const slider = el('vm-weight');
+  const initial = { a: {x: 18, y: 65}, b: {x: 82, y: 35} };
+  const points = { a: {...initial.a}, b: {...initial.b} };
+  let pinned = null;
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+  const rounded = value => Number(value.toFixed(1));
+  const pointAt = percent => {
+    const t = percent / 100;
+    return {
+      x: (1 - t) * points.a.x + t * points.b.x,
+      y: (1 - t) * points.a.y + t * points.b.y
+    };
+  };
+
+  function place(id, point) {
+    el(id).style.left = point.x + '%';
+    el(id).style.top = point.y + '%';
+  }
+
+  function render() {
+    const weight = Number(slider.value);
+    const source = rounded(100 - weight);
+    place('vm-a', points.a);
+    place('vm-b', points.b);
+    place('vm-mix-dot', pointAt(weight));
+    el('vm-mix-dot').hidden = weight === 0 || weight === 100;
+    const path = el('vm-track');
+    for (const [key, value] of Object.entries({x1: points.a.x, y1: points.a.y, x2: points.b.x, y2: points.b.y})) {
+      path.setAttribute(key, value + '%');
+    }
+    el('vm-value').textContent = weight + '%';
+    const coefficient = percent => (percent / 100).toFixed(percent % 1 ? 3 : 2);
+    el('vm-equation').textContent = 'C = ' + coefficient(source) + ' × A + ' + coefficient(weight) + ' × B';
+    slider.setAttribute('aria-valuetext', weight + '% target, ' + source + '% source');
+
+    const compare = el('vm-compare');
+    compare.hidden = pinned === null;
+    el('vm-pinned').hidden = pinned === null || pinned === weight || pinned === 0 || pinned === 100;
+    if (pinned !== null) {
+      place('vm-pinned', pointAt(pinned));
+      const difference = rounded(Math.abs(weight - pinned));
+      const message = difference === 0 ? 'current mix matches' :
+        difference + ' points ' + (weight > pinned ? 'more' : 'less') + ' target in C';
+      const text = 'Pinned: ' + pinned + '% target · ' + message;
+      if (compare.textContent !== text) compare.textContent = text;
+    }
+  }
+
+  function move(key, x, y) {
+    points[key] = {x: clamp(x, 7, 93), y: clamp(y, 13, 87)};
+    render();
+  }
+
+  for (const key of ['a', 'b']) {
+    const handle = el('vm-' + key);
+    handle.addEventListener('pointerdown', event => {
+      if (event.button === 0) handle.setPointerCapture(event.pointerId);
+    });
+    handle.addEventListener('pointermove', event => {
+      if (!handle.hasPointerCapture(event.pointerId)) return;
+      const box = map.getBoundingClientRect();
+      move(key, 100 * (event.clientX - box.left) / box.width, 100 * (event.clientY - box.top) / box.height);
+    });
+    handle.addEventListener('keydown', event => {
+      const offset = {ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -2], ArrowDown: [0, 2]}[event.key];
+      if (!offset) return;
+      event.preventDefault();
+      move(key, points[key].x + offset[0], points[key].y + offset[1]);
+    });
+  }
+
+  slider.addEventListener('input', render);
+  el('vm-estimate').addEventListener('click', () => { slider.value = 35.2; render(); });
+  el('vm-pin').addEventListener('click', () => { pinned = Number(slider.value); render(); });
+  el('vm-reset').addEventListener('click', () => {
+    points.a = {...initial.a};
+    points.b = {...initial.b};
+    pinned = null;
+    slider.value = 35;
+    render();
+  });
+  render();
+})();
