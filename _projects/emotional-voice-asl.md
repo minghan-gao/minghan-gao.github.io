@@ -42,7 +42,7 @@ Play the clips one at a time to compare the neutral and emotional voice versions
   </figure>
 </div>
 
-## One face, two kinds of information
+## Duality of Facial Expressions from ASL
 
 {% include portfolio-figure.liquid src="/assets/portfolio/asl-translation.webp" alt="An illustration compares a signed conversation translated with neutral and emotional speech." caption="From the paper. The same signed exchange can be interpreted differently depending on the tone of the translation." %}
 
