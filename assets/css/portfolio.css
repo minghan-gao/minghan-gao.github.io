@@ -671,3 +671,13 @@ html[data-theme="dark"] .portfolio-chart-comparison { background: #c99075; }
 .voice-morph-demo button:focus-visible, .voice-morph-demo input:focus-visible { outline: 2px solid var(--vm-green); outline-offset: 3px; }
 .research-project-body .voice-morph-compare { margin: 0.45rem 0 0; font-size: 0.85rem; }
 html[data-theme="dark"] .voice-morph-source { color: #263222; }
+
+html[data-theme="dark"] .portfolio-demo-card {
+  --demo-bg: var(--global-card-bg-color, #2b332c);
+  --demo-ink: var(--global-text-color, #e7ebe2);
+}
+
+html[data-theme="dark"] .portfolio-demo-card .portfolio-demo-project,
+html[data-theme="dark"] .portfolio-demo-card .portfolio-demo-description strong {
+  color: var(--demo-ink);
+}
