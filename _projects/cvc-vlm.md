@@ -2,7 +2,7 @@
 layout: research-project
 demo_id: cvc
 title: Egocentric Video Understanding for Surgical Training
-description: Evaluating whether vision-language models can recognize procedural activity from head-mounted video of simulated central line placement.
+description: How do tools, camera viewpoint, and temporal context affect what a vision-language model can recognize in simulated central line placement?
 importance: 3
 category: research
 img: /assets/portfolio/covers/cvc.webp
@@ -10,20 +10,25 @@ image_alt: First-person view of gloved hands holding a blue instrument next to a
 period: "September 2026–present"
 institution: Carnegie Mellon University
 people: "Advisor: Justin Chan"
-contribution: "I annotated activity timelines, built comparisons across recordings, fine-tuned the base model and investigated failure cases to decide what to test next."
+contribution: "I annotated procedural timelines, organized activities into ten categories, compared three LoRA training strategies, and checked predictions against expert annotations across two fixed camera views."
 ---
 
 <div class="project-context">Carnegie Mellon University · Ongoing independent research with Justin Chan<br>Mannequin simulations of central venous catheterization (CVC)</div>
 
-**Can a vision-language model recognize what an operator is doing from head-mounted video of a simulated procedure?** I annotated activity timelines, built comparisons across recordings, and investigated failure cases to decide what to test next.
+<style>
+.cvc-row {display:grid;grid-template-columns: minmax(6.7em, 24%) 1fr 4.7em;gap:.5em;align-items:center;font-size:.94rem;margin:.55rem 0;font-variant-numeric:tabular-nums}
+.cvc-row strong {text-align:right}
+.cvc-track {background:rgba(128,145,155,.18);height:.8rem}
+.cvc-track span {display:block;height:100%}
+.cvc-key {display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));padding:0;list-style:none;gap:.4rem;font-size:.89rem}
+.cvc-key li {display:flex;gap:.55rem;align-items:baseline}
+.cvc-key span {flex:none;width:.85rem;height:.85rem}
+.cvc-note {margin:1.3rem 0;padding:.5rem 0;border-block:1px solid var(--global-divider-color,#ccc)}
+.cvc-note summary {font-weight:600;cursor:pointer;padding:.55rem 0}
+.research-project-body [id^="cvc-time-"] img {width:100%;height:auto}
+</style>
 
-<div class="portfolio-key-result"><strong>Macro F1 improved from 0.463 to 0.548 on 176 annotated targets from a held-out recording, an approximately 18% relative improvement.</strong> This was a preliminary low-learning-rate LoRA result on one held-out recording.</div>
-
-{% include portfolio-figure.liquid src="/assets/portfolio/cvc-opening-slide106.webp" alt="Head-mounted view of gloved hands holding a blue instrument next to a draped mannequin, with nearby equipment visible." caption="Operator-view frame from a mannequin simulation." class="portfolio-cvc-opening" %}
-
-## Manual annotation changed the task
-
-I created a timestamped reference timeline and compared it with Qwen’s predictions on overlapping clips. The model sometimes assigned different steps to the same moment, depending on the clip. I narrowed the task to observable activities before asking the model to assess procedural performance.
+**How can a model tell which tool someone is using when several are in view?** In a head-mounted recording, a turn of the head can move the action out of frame. I study what a vision-language model can infer from the evidence that remains.
 
 <figure>
   <div class="portfolio-cvc-sequence">
@@ -35,42 +40,199 @@ I created a timestamped reference timeline and compared it with Qwen’s predict
   <figcaption>Example input sequence. Four consecutive sampled frames show how the operator’s view changes in a few seconds.</figcaption>
 </figure>
 
-<aside class="portfolio-key-result"><strong>A separate prediction error.</strong> Qwen labeled gown adjustment as catheter insertion and confirmation of catheter position.</aside>
+## When a visible tool suggests the wrong step
 
-<div class="portfolio-explorer" data-portfolio-explorer>
-  <h3>Compare my annotations with Qwen’s predictions</h3>
-  <div class="portfolio-explorer-controls" data-explorer-controls hidden role="group" aria-label="Choose a timestamp">
-    <button type="button" data-show="cvc-time-gown" aria-controls="cvc-time-gown">4:20–4:35</button>
-    <button type="button" data-show="cvc-time-kit" aria-controls="cvc-time-kit">4:36–4:51</button>
-    <button type="button" data-show="cvc-time-needle" aria-controls="cvc-time-needle">6:30–6:35</button>
+I annotated activity timelines and checked Qwen’s predictions against them. In the draping example, the ultrasound display is visible while the operator handles the drape. Adding object names changed a correct prediction to ultrasound. Select a case to see how the same image led to different answers.
+
+<div class="portfolio-explorer" id="cvc-error-explorer" data-portfolio-explorer>
+  <h3>Three cases from the review</h3>
+  <div class="portfolio-explorer-controls" data-explorer-controls hidden role="group" aria-label="Choose a CVC error case">
+    <button type="button" data-show="cvc-review-0046" aria-controls="cvc-review-0046">5:52 · Drape preparation</button>
+    <button type="button" data-show="cvc-review-0031" aria-controls="cvc-review-0031">3:58 · Kit preparation</button>
+    <button type="button" data-show="cvc-review-0120" aria-controls="cvc-review-0120">10:25 · Ultrasound</button>
   </div>
-  <div class="portfolio-explorer-panel" data-explorer-panel id="cvc-time-gown">
-    <dl class="portfolio-case-result"><div><dt>Human annotation · 4:20–4:35</dt><dd>Adjusting gown ties and finishing preparation.</dd></div><div><dt>Qwen</dt><dd>Catheter insertion, then confirmation of catheter position.</dd></div></dl>
+  <div class="portfolio-explorer-panel" id="cvc-review-0031" data-explorer-panel>
+    <h4>Kit preparation · 3:58</h4>
+    <div class="portfolio-evidence-grid">{% include portfolio-figure.liquid src="/assets/portfolio/cvc-drive-case-raw.webp" alt="The operator opens preparation-kit packaging." caption="Original frame" %}{% include portfolio-figure.liquid src="/assets/portfolio/cvc-drive-case-box.webp" alt="The same kit preparation frame with named boxes over visible objects." caption="Frame with boxes and names" %}</div>
+    <dl class="portfolio-case-result portfolio-review-predictions"><div><dt>Human timeline</dt><dd>Sterile preparation</dd></div><div><dt>Original frame <span class="portfolio-case-miss">Differs</span></dt><dd>Equipment preparation</dd></div><div><dt>Boxes only <span class="portfolio-case-match">Matches</span></dt><dd>Sterile preparation</dd></div><div><dt>Boxes + names <span class="portfolio-case-miss">Differs</span></dt><dd>Equipment preparation</dd></div></dl>
+    <p>The boxes alone corrected the original prediction. Adding object names brought the earlier error back.</p>
   </div>
-  <div class="portfolio-explorer-panel" data-explorer-panel id="cvc-time-kit">
-    <dl class="portfolio-case-result"><div><dt>Human annotation · 4:36–4:51</dt><dd>Handling the kit and picking up an antiseptic applicator.</dd></div><div><dt>Qwen</dt><dd>An insertion attempt into the mannequin’s chest.</dd></div></dl>
+  <div class="portfolio-explorer-panel" id="cvc-review-0046" data-explorer-panel>
+    <h4>Drape preparation · 5:52</h4>
+    <div class="portfolio-evidence-grid">{% include portfolio-figure.liquid src="/assets/portfolio/cvc-review-0046-raw.webp" alt="The operator handles the drape near the mannequin." caption="Original frame" %}{% include portfolio-figure.liquid src="/assets/portfolio/cvc-review-0046-box.webp" alt="The same drape preparation frame with named boxes over visible objects." caption="Frame with boxes and names" %}</div>
+    <dl class="portfolio-case-result portfolio-review-predictions"><div><dt>Human timeline</dt><dd>Sterile preparation</dd></div><div><dt>Original frame <span class="portfolio-case-match">Matches</span></dt><dd>Sterile preparation</dd></div><div><dt>Boxes only <span class="portfolio-case-match">Matches</span></dt><dd>Sterile preparation</dd></div><div><dt>Boxes + names <span class="portfolio-case-miss">Differs</span></dt><dd>Ultrasound</dd></div></dl>
+    <p>Only the named overlay changed the prediction. The ultrasound display was visible, although the reference activity was sterile preparation.</p>
   </div>
-  <div class="portfolio-explorer-panel" data-explorer-panel id="cvc-time-needle">
-    <dl class="portfolio-case-result"><div><dt>Human annotation · 6:30–6:35</dt><dd>Examining or handling a needle during equipment preparation.</dd></div><div><dt>Qwen</dt><dd>One window: confirming placement. The overlapping window: guidewire insertion.</dd></div></dl>
+  <div class="portfolio-explorer-panel" id="cvc-review-0120" data-explorer-panel>
+    <h4>Ultrasound · 10:25</h4>
+    <div class="portfolio-evidence-grid">{% include portfolio-figure.liquid src="/assets/portfolio/cvc-review-0120-raw.webp" alt="The operator scans at the mannequin while the ultrasound display remains in view." caption="Original frame" %}{% include portfolio-figure.liquid src="/assets/portfolio/cvc-review-0120-box.webp" alt="The same ultrasound frame with named boxes over visible objects." caption="Frame with boxes and names" %}</div>
+    <dl class="portfolio-case-result portfolio-review-predictions"><div><dt>Human timeline</dt><dd>Ultrasound</dd></div><div><dt>Original frame <span class="portfolio-case-match">Matches</span></dt><dd>Ultrasound</dd></div><div><dt>Boxes only <span class="portfolio-case-miss">Differs</span></dt><dd>Equipment preparation</dd></div><div><dt>Boxes + names <span class="portfolio-case-miss">Differs</span></dt><dd>Sterile preparation</dd></div></dl>
+    <p>Both overlays changed a correct ultrasound prediction, but they led to different errors.</p>
   </div>
-  <p class="portfolio-meta">These are three documented disagreements from the annotation review. The frame strip above is a separate example input.</p>
 </div>
 
-## Fine-tuning improved recognition across recordings
+## Does teaching the model about objects help?
 
-I first tried smoothing the predicted timeline. It reduced label switches from **51 to 28**, while agreement with my annotations moved from **14.6% to 15.2%**. Persistent errors led me to group activities into broader classes and fine-tune on one operator’s recording before evaluating on another. On **176 annotated targets from that held-out recording**, macro F1 rose from **0.463** for base Qwen to **0.529** with the first LoRA setting and **0.548** with the lower learning rate.
+The original four categories left some activities hard to describe. I reorganized 236 frames from two recordings into ten steps, separating actions such as preparing an ultrasound probe and scanning with it.
 
-{% include portfolio-chart.liquid chart=site.data.portfolio_cvc_charts.activity %}
+<details class="cvc-note">
+<summary>Explore the ten steps and their test counts</summary>
+<ul class="cvc-key">
+<li>Sterile barriers and field setup (28)</li>
+<li>Skin antisepsis (2)</li>
+<li>Draping (2)</li>
+<li>Instrument and catheter preparation (19)</li>
+<li>Ultrasound probe preparation (4)</li>
+<li>Vascular access and confirmation (16)</li>
+<li>Guidewire handling and confirmation (6)</li>
+<li>Incision and dilation (3)</li>
+<li>Catheter placement (1)</li>
+<li>Standalone ultrasound scanning (9)</li>
+</ul>
+<p>Counts are unique test frames. Across the three training conditions, the model labeled about 31% of vascular access examples as standalone scanning. With just one catheter placement frame, this split tells us very little about that step.</p>
+</details>
 
-## A simple baseline changed the context result
+I fine-tuned Qwen3-VL-8B with LoRA to predict the **step alone**, then trained separate versions that also reported **object names and boxes** or **objects and hand–object interactions**. I kept the training schedule, split and three random seeds the same across conditions.
 
-On the same **162 targets** with a supplied prior label, I measured **69.1% accuracy** without context and **73.5%** with protocol context. Simply repeating the supplied prior label reached **92.0%**. That label came from my manual annotations, and nearby timestamps often shared an activity. The baseline showed how much information the prior already supplied, so I interpreted the context gain as a human-assisted result.
+<aside class="portfolio-key-result"><strong>Two recordings · 146 training frames · 90 test frames</strong><br>I assigned whole 18-second blocks to training or testing to reduce overlap between nearby frames. Both recordings appear in both sets, so this comparison cannot establish performance on a new operator.</aside>
 
-{% include portfolio-chart.liquid chart=site.data.portfolio_cvc_charts.context %}
+<div class="portfolio-explorer" data-portfolio-explorer>
+  <h3>Step accuracy by evidence group</h3>
+  <div class="portfolio-explorer-controls" data-explorer-controls hidden role="group" aria-label="Step accuracy by evidence group">
+    <button type="button" data-show="cvc-accuracy-0" aria-controls="cvc-accuracy-0">All frames</button>
+    <button type="button" data-show="cvc-accuracy-1" aria-controls="cvc-accuracy-1">Clear evidence</button>
+    <button type="button" data-show="cvc-accuracy-2" aria-controls="cvc-accuracy-2">Other evidence</button>
+  </div>
+  <div id="cvc-accuracy-0" data-explorer-panel class="portfolio-explorer-panel">
+<p><strong>All frames · 90 test frames</strong> · 0–100%</p>
+<div class="cvc-row"><span>Step only</span><span class="cvc-track"><span style="width:74.10%;background:#315D78"></span></span><strong>74.1%</strong></div>
+<div class="cvc-row"><span>+ Objects</span><span class="cvc-track"><span style="width:74.10%;background:#16877E"></span></span><strong>74.1%</strong></div>
+<div class="cvc-row"><span>+ Interactions</span><span class="cvc-track"><span style="width:73.30%;background:#B86232"></span></span><strong>73.3%</strong></div>
+  </div>
+  <div id="cvc-accuracy-1" data-explorer-panel class="portfolio-explorer-panel">
+<p><strong>Clear evidence · 46 test frames</strong> · 0–100%</p>
+<div class="cvc-row"><span>Step only</span><span class="cvc-track"><span style="width:95.70%;background:#315D78"></span></span><strong>95.7%</strong></div>
+<div class="cvc-row"><span>+ Objects</span><span class="cvc-track"><span style="width:95.70%;background:#16877E"></span></span><strong>95.7%</strong></div>
+<div class="cvc-row"><span>+ Interactions</span><span class="cvc-track"><span style="width:95.70%;background:#B86232"></span></span><strong>95.7%</strong></div>
+  </div>
+  <div id="cvc-accuracy-2" data-explorer-panel class="portfolio-explorer-panel">
+<p><strong>Other evidence · 44 test frames</strong> · 0–100%</p>
+<div class="cvc-row"><span>Step only</span><span class="cvc-track"><span style="width:51.50%;background:#315D78"></span></span><strong>51.5%</strong></div>
+<div class="cvc-row"><span>+ Objects</span><span class="cvc-track"><span style="width:51.50%;background:#16877E"></span></span><strong>51.5%</strong></div>
+<div class="cvc-row"><span>+ Interactions</span><span class="cvc-track"><span style="width:50.00%;background:#B86232"></span></span><strong>50.0%</strong></div>
+  </div>
+</div>
 
-## Visible objects led me to ask which tool was in use
+Each bar averages three runs on the same frames. Adding object or interaction labels showed no consistent advantage. All three models averaged 95.7% on the 46 frames marked clear, compared with 50.0–51.5% on the other 44. The groups contain different activities, so the gap could also reflect which steps were easier to recognize.
 
-I tested where the model should look. Hand-centered cropping raised accuracy from **32.5% to 39.2%** on the same **166 held-out frames**. In a separate **256-frame pilot**, Qwen3-VL achieved **62.9%** on original images, **60.9%** with boxes, and **60.5%** with boxes and object names. In the example below, the overlay marks nearby objects but changes a correct access/catheter manipulation prediction to sterile preparation.
+## Do smoother predictions agree with experts?
+
+I tested the models on new overhead and right-side videos of six attempts, including one partial attempt. Sampling both views every two seconds gave 2,506 frames at 1,253 paired timestamps. I compared each model’s single-frame predictions before and after applying a rule that delays label changes.
+
+<div class="portfolio-explorer" data-portfolio-explorer>
+  <h3>Stability and expert agreement by model</h3>
+  <div class="portfolio-explorer-controls" data-explorer-controls hidden role="group" aria-label="Stability and expert agreement by model">
+    <button type="button" data-show="cvc-smooth-0" aria-controls="cvc-smooth-0">Step + objects</button>
+    <button type="button" data-show="cvc-smooth-1" aria-controls="cvc-smooth-1">Step only</button>
+    <button type="button" data-show="cvc-smooth-2" aria-controls="cvc-smooth-2">Base Qwen</button>
+  </div>
+  <div id="cvc-smooth-0" data-explorer-panel class="portfolio-explorer-panel">
+<p><strong>Label switches</strong> · 0–700</p>
+<div class="cvc-row"><span>Raw</span><span class="cvc-track"><span style="width:94.86%;background:#315D78"></span></span><strong>664</strong></div>
+<div class="cvc-row"><span>Smoothed</span><span class="cvc-track"><span style="width:23.00%;background:#16877E"></span></span><strong>161</strong></div>
+<p><strong>Expert matches</strong> · 0–112</p>
+<div class="cvc-row"><span>Raw</span><span class="cvc-track"><span style="width:22.32%;background:#315D78"></span></span><strong>25/112</strong></div>
+<div class="cvc-row"><span>Smoothed</span><span class="cvc-track"><span style="width:23.21%;background:#16877E"></span></span><strong>26/112</strong></div>
+
+  </div>
+  <div id="cvc-smooth-1" data-explorer-panel class="portfolio-explorer-panel">
+<p><strong>Label switches</strong> · 0–700</p>
+<div class="cvc-row"><span>Raw</span><span class="cvc-track"><span style="width:96.86%;background:#315D78"></span></span><strong>678</strong></div>
+<div class="cvc-row"><span>Smoothed</span><span class="cvc-track"><span style="width:24.14%;background:#16877E"></span></span><strong>169</strong></div>
+<p><strong>Expert matches</strong> · 0–112</p>
+<div class="cvc-row"><span>Raw</span><span class="cvc-track"><span style="width:23.21%;background:#315D78"></span></span><strong>26/112</strong></div>
+<div class="cvc-row"><span>Smoothed</span><span class="cvc-track"><span style="width:22.32%;background:#16877E"></span></span><strong>25/112</strong></div>
+
+  </div>
+  <div id="cvc-smooth-2" data-explorer-panel class="portfolio-explorer-panel">
+<p><strong>Label switches</strong> · 0–700</p>
+<div class="cvc-row"><span>Raw</span><span class="cvc-track"><span style="width:87.43%;background:#315D78"></span></span><strong>612</strong></div>
+<div class="cvc-row"><span>Smoothed</span><span class="cvc-track"><span style="width:23.29%;background:#16877E"></span></span><strong>163</strong></div>
+<p><strong>Expert matches</strong> · 0–112</p>
+<div class="cvc-row"><span>Raw</span><span class="cvc-track"><span style="width:16.96%;background:#315D78"></span></span><strong>19/112</strong></div>
+<div class="cvc-row"><span>Smoothed</span><span class="cvc-track"><span style="width:14.29%;background:#16877E"></span></span><strong>16/112</strong></div>
+
+  </div>
+</div>
+
+With object supervision, smoothing reduced label switches from **664 to 161**, while expert agreement moved from **25 to 26 of 112** comparisons. The timeline looked steadier, but most predictions at expert checkpoints still disagreed.
+
+## What if the model sees the preceding eight seconds?
+
+In a separate overhead-only run, I gave the object-supervised model the current frame and up to four earlier frames in order. It matched **25 of 56** expert timestamps. The two-view experiment above used a different denominator, so these counts do not establish a gain from temporal context.
+
+<div class="portfolio-explorer" data-portfolio-explorer>
+  <h3>Explore predictions by attempt</h3>
+  <div class="portfolio-explorer-controls" data-explorer-controls hidden role="group" aria-label="Explore predictions by attempt">
+    <button type="button" data-show="cvc-time-0" aria-controls="cvc-time-0">1</button>
+    <button type="button" data-show="cvc-time-1" aria-controls="cvc-time-1">2</button>
+    <button type="button" data-show="cvc-time-2" aria-controls="cvc-time-2">3</button>
+    <button type="button" data-show="cvc-time-3" aria-controls="cvc-time-3">4</button>
+    <button type="button" data-show="cvc-time-4" aria-controls="cvc-time-4">5</button>
+    <button type="button" data-show="cvc-time-5" aria-controls="cvc-time-5">6 · partial</button>
+  </div>
+  <div id="cvc-time-0" data-explorer-panel class="portfolio-explorer-panel">
+<figure><img src="{{ '/assets/portfolio/cvc-top-1.webp' | relative_url }}" alt="Predicted activities over time for attempt 1" width="890" height="252" loading="lazy">
+<figcaption>Attempt 1 · 6/14 expert timestamps matched · 86 label switches</figcaption></figure>
+  </div>
+  <div id="cvc-time-1" data-explorer-panel class="portfolio-explorer-panel">
+<figure><img src="{{ '/assets/portfolio/cvc-top-2.webp' | relative_url }}" alt="Predicted activities over time for attempt 2" width="890" height="252" loading="lazy">
+<figcaption>Attempt 2 · 4/9 expert timestamps matched · 35 label switches</figcaption></figure>
+  </div>
+  <div id="cvc-time-2" data-explorer-panel class="portfolio-explorer-panel">
+<figure><img src="{{ '/assets/portfolio/cvc-top-3.webp' | relative_url }}" alt="Predicted activities over time for attempt 3" width="890" height="252" loading="lazy">
+<figcaption>Attempt 3 · 4/10 expert timestamps matched · 22 label switches</figcaption></figure>
+  </div>
+  <div id="cvc-time-3" data-explorer-panel class="portfolio-explorer-panel">
+<figure><img src="{{ '/assets/portfolio/cvc-top-4.webp' | relative_url }}" alt="Predicted activities over time for attempt 4" width="890" height="252" loading="lazy">
+<figcaption>Attempt 4 · 3/9 expert timestamps matched · 14 label switches</figcaption></figure>
+  </div>
+  <div id="cvc-time-4" data-explorer-panel class="portfolio-explorer-panel">
+<figure><img src="{{ '/assets/portfolio/cvc-top-5.webp' | relative_url }}" alt="Predicted activities over time for attempt 5" width="890" height="252" loading="lazy">
+<figcaption>Attempt 5 · 6/11 expert timestamps matched · 67 label switches</figcaption></figure>
+  </div>
+  <div id="cvc-time-5" data-explorer-panel class="portfolio-explorer-panel">
+<figure><img src="{{ '/assets/portfolio/cvc-top-6.webp' | relative_url }}" alt="Predicted activities over time for attempt 6 · partial" width="890" height="252" loading="lazy">
+<figcaption>Attempt 6 · partial · 2/3 expert timestamps matched · 16 label switches</figcaption></figure>
+  </div>
+</div>
+
+Each color represents a predicted step at two-second intervals. Green dots mark agreement with an expert and red crosses mark disagreement. Time starts at the beginning of each attempt. This run used seed 42.
+
+<ul class="cvc-key">
+<li><span style="background:#406D8C"></span>Sterile barriers and field setup</li>
+<li><span style="background:#60A69D"></span>Skin antisepsis</li>
+<li><span style="background:#AC7092"></span>Draping</li>
+<li><span style="background:#D6A137"></span>Instrument and catheter preparation</li>
+<li><span style="background:#227568"></span>Vascular access and confirmation</li>
+<li><span style="background:#8777BA"></span>Guidewire handling and confirmation</li>
+<li><span style="background:#C96840"></span>Incision and dilation</li>
+<li><span style="background:#A47C49"></span>Catheter placement</li>
+<li><span style="background:#92A9B7"></span>Standalone ultrasound scanning</li>
+</ul>
+
+## When should a model defer?
+
+I’m investigating whether tracking the object in a person’s hand over time can help distinguish similar steps. I also want to identify when a camera angle hides too much of the action to give reliable feedback. Recognizing an activity is only a first step toward assessing how well someone performed it.
+
+<details class="cvc-note" markdown="1">
+<summary>Earlier pilots · fine-tuning, prior labels and cropping</summary>
+
+**One held-out recording.** I trained on one operator’s recording and evaluated on 176 annotated targets from a second recording. Macro F1 was 0.463 for base Qwen and 0.548 for the lower-learning-rate LoRA adapter. These targets come from a single test video, so the difference may be specific to that recording.
+
+**A human-assisted baseline.** On the same **162 targets** with a supplied prior label, I measured **69.1% accuracy** without context and **73.5%** with protocol context. Simply repeating the supplied prior label reached **92.0%**. That label came from my manual annotations, and nearby timestamps often shared an activity. The baseline showed how much information the prior already supplied, so I interpreted the context gain as a human-assisted result.
+
+**Visual inputs.** I tested where the model should look. Hand-centered cropping raised accuracy from **32.5% to 39.2%** on the same **166 held-out frames**. In a separate **256-frame pilot**, Qwen3-VL achieved **62.9%** on original images, **60.9%** with boxes, and **60.5%** with boxes and object names. In the example below, the overlay marks nearby objects but changes a correct access/catheter manipulation prediction to sterile preparation.
 
 <div class="portfolio-cvc-pair">
   {% include portfolio-figure.liquid src="/assets/portfolio/cvc-original-slide127.webp" alt="Original frame showing gloved hands working beside the mannequin." caption="Original frame · Access/catheter manipulation (correct)" %}
@@ -82,7 +244,9 @@ I tested where the model should look. Hand-centered cropping raised accuracy fro
   {% include portfolio-figure.liquid src="/assets/portfolio/cvc-four-class-comparison.webp" alt="Paired confusion matrices for 166 held-out frames with 32.5 percent accuracy on original images and 39.2 percent after cropping." caption="Original and hand-centered inputs for the separate 166-frame comparison." %}
 </details>
 
-## Inside the experiments
+</details>
+
+## Visual diagnostics
 
 A head-mounted view moves with the operator, so the same frame can show the hands, the active tool, and a lot of nearby equipment. I built visual checks to see whether a detector could isolate the action and to inspect what changed when I transformed the model’s input.
 
@@ -127,39 +291,6 @@ A head-mounted view moves with the operator, so the same frame can show the hand
       {% include portfolio-figure.liquid src="/assets/portfolio/cvc-specific-labels-2.webp" alt="Experimentally labeled mannequin target region and nearby ultrasound equipment." caption="Mannequin target and ultrasound equipment." %}
       {% include portfolio-figure.liquid src="/assets/portfolio/cvc-specific-labels-3.webp" alt="Experimental labels around gloved hands and tools on the drape." caption="Hands, instruments, and packaging." %}
     </div>
-    <p>I tried a more specific vocabulary so the annotations could distinguish ultrasound equipment, the mannequin target, hands, and preparation materials. The examples show the vocabulary trial. The next part is linking a hand to the object it is holding or manipulating over time.</p>
+    <p>I tried a more specific vocabulary so the annotations could distinguish ultrasound equipment, the mannequin target, hands, and preparation materials. The examples show the vocabulary trial.</p>
   </div>
 </div>
-
-## Explore cases from the error review
-
-I reviewed frames where the model’s predictions disagreed across inputs or with my timeline. Pick a case to compare the original image with the named overlay. The prediction grid also shows the boxes-only condition.
-
-<div class="portfolio-explorer" id="cvc-error-explorer" data-portfolio-explorer>
-  <h3>Three cases from the review</h3>
-  <div class="portfolio-explorer-controls" data-explorer-controls hidden role="group" aria-label="Choose a CVC error case">
-    <button type="button" data-show="cvc-review-0031" aria-controls="cvc-review-0031">3:58 · Kit preparation</button>
-    <button type="button" data-show="cvc-review-0046" aria-controls="cvc-review-0046">5:52 · Drape preparation</button>
-    <button type="button" data-show="cvc-review-0120" aria-controls="cvc-review-0120">10:25 · Ultrasound</button>
-  </div>
-  <div class="portfolio-explorer-panel" id="cvc-review-0031" data-explorer-panel>
-    <h4>Kit preparation · 3:58</h4>
-    <div class="portfolio-evidence-grid">{% include portfolio-figure.liquid src="/assets/portfolio/cvc-drive-case-raw.webp" alt="The operator opens preparation-kit packaging." caption="Original frame" %}{% include portfolio-figure.liquid src="/assets/portfolio/cvc-drive-case-box.webp" alt="The same kit preparation frame with named boxes over visible objects." caption="Frame with boxes and names" %}</div>
-    <dl class="portfolio-case-result portfolio-review-predictions"><div><dt>Human timeline</dt><dd>Sterile preparation</dd></div><div><dt>Original frame <span class="portfolio-case-miss">Differs</span></dt><dd>Equipment preparation</dd></div><div><dt>Boxes only <span class="portfolio-case-match">Matches</span></dt><dd>Sterile preparation</dd></div><div><dt>Boxes + names <span class="portfolio-case-miss">Differs</span></dt><dd>Equipment preparation</dd></div></dl>
-    <p>The boxes alone corrected the original prediction. Adding object names brought the earlier error back.</p>
-  </div>
-  <div class="portfolio-explorer-panel" id="cvc-review-0046" data-explorer-panel>
-    <h4>Drape preparation · 5:52</h4>
-    <div class="portfolio-evidence-grid">{% include portfolio-figure.liquid src="/assets/portfolio/cvc-review-0046-raw.webp" alt="The operator handles the drape near the mannequin." caption="Original frame" %}{% include portfolio-figure.liquid src="/assets/portfolio/cvc-review-0046-box.webp" alt="The same drape preparation frame with named boxes over visible objects." caption="Frame with boxes and names" %}</div>
-    <dl class="portfolio-case-result portfolio-review-predictions"><div><dt>Human timeline</dt><dd>Sterile preparation</dd></div><div><dt>Original frame <span class="portfolio-case-match">Matches</span></dt><dd>Sterile preparation</dd></div><div><dt>Boxes only <span class="portfolio-case-match">Matches</span></dt><dd>Sterile preparation</dd></div><div><dt>Boxes + names <span class="portfolio-case-miss">Differs</span></dt><dd>Ultrasound</dd></div></dl>
-    <p>Only the named overlay changed the prediction. The ultrasound display was visible, although the reference activity was sterile preparation.</p>
-  </div>
-  <div class="portfolio-explorer-panel" id="cvc-review-0120" data-explorer-panel>
-    <h4>Ultrasound · 10:25</h4>
-    <div class="portfolio-evidence-grid">{% include portfolio-figure.liquid src="/assets/portfolio/cvc-review-0120-raw.webp" alt="The operator scans at the mannequin while the ultrasound display remains in view." caption="Original frame" %}{% include portfolio-figure.liquid src="/assets/portfolio/cvc-review-0120-box.webp" alt="The same ultrasound frame with named boxes over visible objects." caption="Frame with boxes and names" %}</div>
-    <dl class="portfolio-case-result portfolio-review-predictions"><div><dt>Human timeline</dt><dd>Ultrasound</dd></div><div><dt>Original frame <span class="portfolio-case-match">Matches</span></dt><dd>Ultrasound</dd></div><div><dt>Boxes only <span class="portfolio-case-miss">Differs</span></dt><dd>Equipment preparation</dd></div><div><dt>Boxes + names <span class="portfolio-case-miss">Differs</span></dt><dd>Sterile preparation</dd></div></dl>
-    <p>Both overlays changed a correct ultrasound prediction, but they led to different errors.</p>
-  </div>
-</div>
-
-My next question is how to represent what a hand is doing with a tool over time so the system can connect its predictions to visible evidence.
